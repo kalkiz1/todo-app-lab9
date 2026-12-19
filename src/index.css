@@ -367,3 +367,23 @@ button:disabled {
     flex-wrap: wrap;
   }
 }
+:root {
+  --danger: #fca5a5;
+  --danger-soft: #361c29;
+  --accent: #a78bfa;
+  --accent-soft: #44336a;
+  --border: #33333e;
+  --text-muted: #92929f;
+}
+.todo-form-wrapper { margin-bottom: 20px; }
+.todo-form-wrapper .todo-form { margin-bottom: 0; }
+.todo-form-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 22px; margin-top: 6px; font-size: .82rem; }
+.form-error { margin: 0; color: var(--danger); overflow-wrap: anywhere; }
+.char-counter { margin-left: auto; white-space: nowrap; color: var(--text-muted); }
+.char-counter.is-near { color: #fbbf24; }
+.char-counter.is-over { color: var(--danger); font-weight: 600; }
+.todo-form input.is-invalid, .edit-input.is-invalid { border-color: var(--danger); background: var(--danger-soft); }
+.edit-field { flex: 1; min-width: 0; }
+.edit-button { background: transparent; color: var(--accent); border: 0; padding: 8px; border-radius: 6px; }
+.edit-button:hover { background: #33264d; }
+@media (max-width: 560px) { .todo-form-meta { flex-wrap: wrap; gap: 4px; } .todo-item { gap: 6px; padding-inline: 4px; } }
