@@ -1,6 +1,6 @@
 import TodoItem from "./TodoItem.jsx";
 
-export default function TodoList({ todos, onToggle, onDelete, onEdit, filter, totalCount, isSearchActive, isSearching, searchError, onRetry }) {
+export default function TodoList({ todos, onToggle, onDelete, onEdit, query, filter, totalCount, isSearchActive, isSearching, searchError, onRetry }) {
   if (searchError) return <div className="empty-state"><p role="alert">{searchError}</p><button className="search-clear" onClick={onRetry}>Повторить</button></div>;
   if (isSearching && isSearchActive) return <p className="empty-state" role="status">Поиск задач...</p>;
   if (todos.length === 0) {
@@ -9,7 +9,7 @@ export default function TodoList({ todos, onToggle, onDelete, onEdit, filter, to
   }
   return (
     <ul className="todo-list">
-      {todos.map(todo => <TodoItem key={todo.id} todo={todo} onToggle={onToggle} onDelete={onDelete} onEdit={onEdit} />)}
+      {todos.map(todo => <TodoItem key={todo.id} todo={todo} query={query} onToggle={onToggle} onDelete={onDelete} onEdit={onEdit} />)}
     </ul>
   );
 }

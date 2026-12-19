@@ -1,7 +1,13 @@
 import { useState, useId } from "react";
 import { MAX_TODO_LENGTH, validateTodoTitle } from "../utils/todoValidation.js";
 
-export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
+function Highlight({ text, query }) {
+  const index = query ? text.toLowerCase().indexOf(query.toLowerCase()) : -1;
+  if (index < 0) return text;
+  return <>{text.slice(0, index)}<mark>{text.slice(index, index + query.length)}</mark>{text.slice(index + query.length)}</>;
+}
+
+export default function TodoItem({ todo, query, onToggle, onDelete, onEdit }) {
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(todo.text);
   const [touched, setTouched] = useState(false);
@@ -44,7 +50,7 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
           </div>
         </div>
       ) : (
-        <span className="todo-text" title="Двойной клик для редактирования" onDoubleClick={startEdit}>{todo.text}</span>
+        <span className="todo-text" title="Двойной клик для редактирования" onDoubleClick={startEdit}><Highlight text={todo.text} query={query} /></span>
       )}
       {!editing && <button className="edit-button" onClick={startEdit} aria-label="Редактировать задачу">✎</button>}
       <button className="delete-button" onClick={() => onDelete(todo.id)} aria-label="Удалить задачу">×</button>

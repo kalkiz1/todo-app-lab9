@@ -180,6 +180,8 @@ export default function App() {
 
         <TodoSearch value={searchQuery} onChange={changeSearch} isSearching={isSearching} />
 
+        {isSearchActive && !isSearching && !searchError && <p className="search-count" role="status">Найдено: {filteredTodos.length} из {todos.length}</p>}
+
         <TodoFilters
           filter={filter}
           onChange={setFilter}
@@ -187,6 +189,7 @@ export default function App() {
 
         <TodoList
           todos={filteredTodos}
+          query={isSearchActive ? trimmedQuery : ""}
           filter={filter}
           totalCount={todos.length}
           isSearchActive={isSearchActive}
