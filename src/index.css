@@ -387,3 +387,10 @@ button:disabled {
 .edit-button { background: transparent; color: var(--accent); border: 0; padding: 8px; border-radius: 6px; }
 .edit-button:hover { background: #33264d; }
 @media (max-width: 560px) { .todo-form-meta { flex-wrap: wrap; gap: 4px; } .todo-item { gap: 6px; padding-inline: 4px; } }
+.todo-search { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.todo-search-field { position: relative; display: flex; flex: 1; min-width: 0; align-items: center; }
+.todo-search-input { width: 100%; padding: 12px 86px 12px 14px; background: #111116; color: inherit; border: 1px solid var(--border); border-radius: 10px; }
+.todo-search-input:focus { outline: 1px solid var(--accent); }
+.search-status { position: absolute; right: 12px; font-size: .8rem; color: var(--accent); pointer-events: none; }
+.search-clear { color: var(--accent); background: #292932; border: 0; padding: 12px; border-radius: 8px; }
+@media (max-width:560px) { .todo-search { flex-wrap: wrap; } .todo-search-field { flex-basis: 60%; } }
