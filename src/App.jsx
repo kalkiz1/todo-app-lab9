@@ -27,6 +27,10 @@ export default function App() {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
 
+  const [history, setHistory] = useState(() => {
+    try { const saved = JSON.parse(localStorage.getItem("todo-search-history") || "[]"); return Array.isArray(saved) ? saved.filter(x => typeof x === "string").slice(0, 5) : []; } catch { return []; }
+  });
+  useEffect(() => { localStorage.setItem("todo-search-history", JSON.stringify(history)); }, [history]);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState(null);
   const [isSearching, setIsSearching] = useState(false);
@@ -56,6 +60,7 @@ export default function App() {
     searchTodos(debouncedQuery, { signal: controller.signal }).then(matched => {
       if (controller.signal.aborted) return;
       setSearchResults(matched);
+      if (matched.length) setHistory(old => [debouncedQuery, ...old.filter(q => q.toLowerCase() !== debouncedQuery.toLowerCase())].slice(0, 5));
       setIsSearching(false);
     }).catch(err => {
       if (err.name === "AbortError" || controller.signal.aborted) return;
@@ -178,7 +183,7 @@ export default function App() {
       <section className="todo-panel">
         <TodoForm onAdd={addTodo} />
 
-        <TodoSearch value={searchQuery} onChange={changeSearch} isSearching={isSearching} />
+        <TodoSearch value={searchQuery} onChange={changeSearch} isSearching={isSearching} history={history} onClearHistory={() => setHistory([])} />
 
         {isSearchActive && !isSearching && !searchError && <p className="search-count" role="status">Найдено: {filteredTodos.length} из {todos.length}</p>}
 

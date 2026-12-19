@@ -396,3 +396,6 @@ button:disabled {
 @media (max-width:560px) { .todo-search { flex-wrap: wrap; } .todo-search-field { flex-basis: 60%; } }
 .search-count { margin: 0 0 12px; color: var(--text-muted); font-size: .85rem; }
 mark { background: var(--accent-soft); color: #eee8ff; border-radius: 3px; padding: 1px 2px; }
+.search-history { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:16px; font-size:.8rem; color:var(--text-muted); }
+.history-tag { border:1px solid var(--border); background:#292932; color:#d5c8ff; border-radius:20px; padding:6px 10px; max-width:100%; overflow-wrap:anywhere; }
+.history-clear { border:0; background:none; color:var(--accent); padding:6px; }
