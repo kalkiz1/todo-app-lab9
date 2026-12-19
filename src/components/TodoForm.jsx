@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { MAX_TODO_LENGTH, validateTodoTitle } from "../utils/todoValidation.js";
 
 export default function TodoForm({ onAdd }) {
+  const inputRef = useRef(null);
   const [text, setText] = useState("");
   const [touched, setTouched] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
@@ -14,6 +15,7 @@ export default function TodoForm({ onAdd }) {
     e.preventDefault();
     if (error) {
       setHasSubmitted(true);
+      inputRef.current?.focus();
       return;
     }
     onAdd(text.trim());
@@ -25,7 +27,7 @@ export default function TodoForm({ onAdd }) {
   return (
     <form className="todo-form-wrapper" onSubmit={handleSubmit} noValidate>
       <div className="todo-form">
-        <input type="text" placeholder="Что нужно сделать?" value={text}
+        <input ref={inputRef} type="text" placeholder="Что нужно сделать?" value={text}
           className={showError ? "is-invalid" : ""}
           onChange={(e) => setText(e.target.value)} onBlur={() => setTouched(true)}
           aria-label="Текст новой задачи" aria-invalid={showError}
